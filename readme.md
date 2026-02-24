@@ -26,21 +26,38 @@ Production-style REST API for authors/readers with soft deletion, read tracking,
   - Read events written to `ReadLog`; trigger aggregation via `POST /analytics/run`.
   - Author dashboard `GET /author/dashboard`.
 
-## Env Variables
+## Repository layout
 
-Copy `.env.example` to `.env` and set values:
+```
+├── README.md
+├── .gitignore
+├── .env.example
+└── backend/
+    ├── package.json
+    ├── prisma/
+    ├── src/
+    └── tests/
+```
+
+## Env variables
+
+Copy `.env.example` (repo root) to `backend/.env` and set values:
 
 ```bash
 NODE_ENV=development
 PORT=3000
 DATABASE_URL=postgresql://...
+DIRECT_URL=postgresql://...   # Neon: use non-pooler URL for migrations
 JWT_SECRET=replace_me
 JWT_EXPIRES_IN=24h
 ```
 
 ## Setup
 
+From the **backend** directory:
+
 ```bash
+cd backend
 pnpm install
 pnpm prisma:generate
 pnpm prisma:migrate
@@ -49,7 +66,10 @@ pnpm prisma:seed
 
 ## Run
 
+From **backend**:
+
 ```bash
+cd backend
 pnpm dev
 ```
 
@@ -62,11 +82,14 @@ pnpm start
 
 ## Testing
 
+From **backend**:
+
 ```bash
+cd backend
 pnpm test
 ```
 
-## Useful Scripts
+## Useful scripts (from backend/)
 
 - `pnpm lint`
 - `pnpm typecheck`
